@@ -1,0 +1,10 @@
+name: Lean Action CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+      # The assignments (and their end-to-end tests) live with the course, not
+      # here; run scripts/run-tests.sh <assignments-dir> locally.

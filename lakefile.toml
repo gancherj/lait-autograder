@@ -1,0 +1,20 @@
+name = "lait-autograder"
+version = "0.1.0"
+# The library must be a default target too: `Grading/Run.lean` imports
+# `LaitAutograder.Runtime`, which nothing else in the build depends on.
+defaultTargets = ["lait-autograder", "LaitAutograder"]
+
+[[lean_lib]]
+name = "LaitAutograder"
+globs = ["LaitAutograder", "LaitAutograder.+"]
+
+[[lean_exe]]
+name = "lait-autograder"
+root = "Main"
+
+# Pinned to an exact revision rather than a moving branch: a push to Lait must
+# never silently change what a submitted assignment scores.
+[[require]]
+name = "lait"
+git = "https://github.com/gancherj/Lait"
+rev = "main"

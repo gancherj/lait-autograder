@@ -1,0 +1,7 @@
+/.lake
+/autograder.zip
+
+# Scratch space for a grading run; rubric.json is generated at image-build time.
+/Grading/*
+!/Grading/.gitkeep
+.DS_Store

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# Runs once per submission.  Deliberately does not use `set -e`: if the driver
+# dies, this script still has to leave a results file behind.
+set -uo pipefail
+
+export PATH="$HOME/.elan/bin:$PATH"
+cd /autograder/source
+
+./.lake/build/bin/lait-autograder
+status=$?
+
+if [ ! -f /autograder/results/results.json ]; then
+  mkdir -p /autograder/results
+  cat > /autograder/results/results.json <<JSON
+{"score": 0,
+ "output": "The autograder failed to run (exit status ${status}). This is not your fault — please tell your instructor.",
+ "output_format": "text"}
+JSON
+fi

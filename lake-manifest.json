@@ -1,0 +1,16 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/gancherj/Lait",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "93be9045aa36d49aa4f4ac976f160ad957731fff",
+   "name": "lait",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "«lait-autograder»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
